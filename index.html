@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="En GitHub-drevet julekalender for Anne." />
+    <title>Annes sakslukkerkalender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="festoon" aria-hidden="true"><span>✦</span><i></i><span>✧</span><i></i><span>✦</span><i></i><span>✧</span><i></i><span>✦</span></div>
+    <div class="fairy-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="snowfall" aria-hidden="true"><span>❄</span><span>✦</span><span>❅</span><span>✧</span><span>❄</span><span>✦</span><span>❅</span><span>✧</span><span>❄</span><span>✦</span></div>
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hanging-ornaments" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="eyebrow"><span aria-hidden="true">✦</span> Desember 2026 · Altinns mest dedikerte issue-lukker</p>
+        <h1 id="page-title" aria-label="Annes sakslukkerkalender"><span class="tree-letter" aria-hidden="true">🎄</span>nnes<br /><em>sakslukker</em>kalender</h1>
+        <p class="intro">24 luker. 24 GitHub-saker. Én særdeles fornøyd «Close issue»-knapp.</p>
+        <div class="status-row">
+          <div class="progress" aria-label="Henter status"><span id="progress-bar"></span></div>
+          <strong id="progress-label">Henter kalenderen …</strong>
+        </div>
+      </section>
+
+      <section class="calendar-panel" aria-labelledby="calendar-title">
+        <div class="panel-decoration" aria-hidden="true">🎀 &nbsp; ✨ GOD JUL ✨ &nbsp; 🎀</div>
+        <div class="calendar-heading">
+          <div>
+            <p class="section-kicker">Dagens oppdrag</p>
+            <h2 id="calendar-title">Åpne dagens luke</h2>
+          </div>
+        </div>
+        <p class="hint" id="hint">Åpne dagens luke, les hilsenen og lukk saken på GitHub. Da dukker en bildebit opp her.</p>
+        <div class="puzzle-stage">
+          <div class="calendar-grid" id="calendar-grid" aria-live="polite"></div>
+          <div class="elf-scene" id="elf-scene" aria-hidden="true"><div class="elf"><div class="elf-puppet"><img class="elf-part elf-body" src="assets/alv.png" alt="" /><img class="elf-part elf-leg-left" src="assets/alv.png" alt="" /><img class="elf-part elf-leg-right" src="assets/alv.png" alt="" /><img class="elf-part elf-arm-left" src="assets/alv.png" alt="" /><img class="elf-part elf-arm-right" src="assets/alv.png" alt="" /><img class="elf-part elf-head" src="assets/alv.png" alt="" /></div><span class="elf-kiss">♥</span><span class="elf-speech">God jul!</span></div></div>
+        </div>
+        <div class="puzzle-controls"><p id="puzzle-status" aria-live="polite">Åpne lukene for å finne bildebiter.</p><button type="button" id="replay-puzzle" hidden>Se bildet samles igjen ✨</button> <button type="button" id="final-issue" hidden>Åpne luke 24 sin GitHub-sak</button></div>
+      </section>
+
+      <aside class="how-it-works" aria-label="Slik fungerer kalenderen">
+        <span class="ornament" aria-hidden="true">❋</span>
+        <p><strong>En kalendergave som faktisk må gjøres ferdig:</strong> Åpne dagens luke, les hilsenen i GitHub og lukk saken. Da er dagen offisielt godkjent.</p>
+        <span class="ornament" aria-hidden="true">❋</span>
+      </aside>
+    </main>
+
+    <dialog id="door-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" aria-label="Lukk vindu">×</button>
+      <div class="gift-mark" aria-hidden="true">✦</div>
+      <p class="section-kicker" id="dialog-date">10. desember</p>
+      <h2 id="dialog-title">Dagens luke er klar</h2>
+      <p id="dialog-copy">Åpne dagens sak på GitHub, les hilsenen og lukk den når du er ferdig.</p>
+      <a class="issue-link" id="issue-link" href="https://github.com/ekorra/annes-julekalender/issues" target="_blank" rel="noopener noreferrer">Åpne dagens GitHub-sak <span aria-hidden="true">↗</span></a>
+      <p class="dialog-note">Oppdateringen på kalenderen kan ta noen minutter etter at saken er lukket.</p>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
