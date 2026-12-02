@@ -10,7 +10,11 @@ if (date.year !== 2026 || date.month !== 12) {
   console.log('Ingen luker skal aktiveres utenfor desember 2026.');
   process.exit(0);
 }
-const items = JSON.parse(gh('project', 'item-list', '5', '--owner', 'ekorra', '--limit', '200', '--format', 'json')).items;
+const query = `query($id: ID!) { node(id: $id) { ... on ProjectV2 { items(first: 100) { nodes { id fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name } } content { ... on Issue { title url } } } pageInfo { hasNextPage } } } } }`;
+const result = JSON.parse(gh('api', 'graphql', '-f', `query=${query}`, '-f', `id=${projectId}`));
+const project = result.data?.node;
+if (!project?.items || project.items.pageInfo.hasNextPage) throw new Error('Kunne ikke lese alle prosjektets saker.');
+const items = project.items.nodes.map(item => ({ ...item, status: item.fieldValueByName?.name }));
 for (const item of items) {
   const match = /^(\d{1,2})\. desember$/.exec(item.content?.title ?? '');
   const day = Number(match?.[1]);
