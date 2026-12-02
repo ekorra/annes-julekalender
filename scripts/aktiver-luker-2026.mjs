@@ -23,6 +23,7 @@ for (const item of items) {
   const issue = JSON.parse(gh('issue', 'view', item.content.url, '--json', 'state,assignees'));
   if (issue.state !== 'OPEN') continue;
   if (!issue.assignees.some(assignee => assignee.login === 'annerisbakk')) gh('issue', 'edit', item.content.url, '--add-assignee', 'annerisbakk');
-  gh('project', 'item-edit', '--id', item.id, '--project-id', projectId, '--field-id', fieldId, '--single-select-option-id', inProgressId);
+  const mutation = 'mutation($project: ID!, $item: ID!, $field: ID!, $option: String!) { updateProjectV2ItemFieldValue(input: { projectId: $project, itemId: $item, fieldId: $field, value: { singleSelectOptionId: $option } }) { projectV2Item { id } } }';
+  gh('api', 'graphql', '-f', `query=${mutation}`, '-f', `project=${projectId}`, '-f', `item=${item.id}`, '-f', `field=${fieldId}`, '-f', `option=${inProgressId}`);
   console.log(`Aktivert ${item.content.title}: ${item.content.url}`);
 }
