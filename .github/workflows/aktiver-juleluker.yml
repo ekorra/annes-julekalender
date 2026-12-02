@@ -1,0 +1,20 @@
+name: Aktiver dagens juleluker
+
+on:
+  schedule:
+    - cron: '5 0 * 12 *'
+      timezone: 'Europe/Oslo'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aktiver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aktiver åpne luker i backlog og tildel Anne
+        env:
+          GH_TOKEN: ${{ secrets.JULEKALENDER_PROJECT_TOKEN }}
+        run: node scripts/aktiver-luker-2026.mjs
