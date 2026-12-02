@@ -14,6 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Kontroller GitHub-tilkobling
+        env:
+          GH_TOKEN: ${{ secrets.JULEKALENDER_PROJECT_TOKEN }}
+        run: |
+          gh api user --jq '"Innlogget som: " + .login'
+          gh api graphql -f query='query { user(login: "ekorra") { login projectV2(number: 5) { id title } } }' --jq '.data.user'
       - name: Aktiver åpne luker i backlog og tildel Anne
         env:
           GH_TOKEN: ${{ secrets.JULEKALENDER_PROJECT_TOKEN }}
