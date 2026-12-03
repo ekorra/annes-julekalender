@@ -5,7 +5,6 @@ const dialogTitle = document.querySelector('#dialog-title');
 const dialogCopy = document.querySelector('#dialog-copy');
 const progressBar = document.querySelector('#progress-bar');
 const progressLabel = document.querySelector('#progress-label');
-const puzzleStatus = document.querySelector('#puzzle-status');
 const replayButton = document.querySelector('#replay-puzzle');
 const finalIssueButton = document.querySelector('#final-issue');
 const elfScene = document.querySelector('#elf-scene');
@@ -62,7 +61,6 @@ function render() {
   progressBar.style.width = `${(count / 24) * 100}%`;
   progressLabel.textContent = text;
   progressBar.parentElement.setAttribute('aria-label', text);
-  puzzleStatus.textContent = count === 24 ? 'Alle bildebiter er funnet! ✨' : `${count} av 24 bildebiter funnet.`;
   replayButton.hidden = count !== 24;
 }
 
@@ -122,7 +120,6 @@ function assemblePuzzle(showIssue = false) {
       ], { duration: 2200, delay: index * 22, easing: 'ease-in-out' });
     }
   });
-  puzzleStatus.textContent = 'God jul, Anne! Alle bitene har funnet veien hjem. 🎄';
   elfTimer = setTimeout(() => {
     elfScene.classList.add('celebrate');
   }, reduced ? 0 : 2800);
